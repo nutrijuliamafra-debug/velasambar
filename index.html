@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Âmbar · Velas Aromáticas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calmo, elegante, artesanal: poucas cores, muito ar, detalhe fino.
+IDEA: a etiqueta retangular 5,5 × 3 cm colada no vidro. Cada fragrância é uma etiqueta e a página inteira se comporta como o rótulo.
+PICTURE: copo whisky de vidro aceso, com a tampa de pinus encostada ao lado, num halo quente cor de mel.
+COLOUR and TYPE: âmbar-caramelo profundo, branco, mel e madeira clara; Libre Baskerville + Work Sans (as fontes do rótulo).
+LAYOUT: faixa âmbar no topo, os dois vidros, fragrâncias filtráveis, cuidados, empresas, sobre e encomenda em faixas largas.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#120d08);
+  --ink:light-dark(#1d140b,#f3ece2);
+  --mute:light-dark(#5f5246,#bcae9d);
+  --deep:light-dark(#4a2c0e,#2a1a0b);
+  --deep-ink:#f7efe3;
+  --honey:light-dark(#9c5f12,#e3a955);
+  --gold:#e9b96a;
+  --soft:light-dark(#f6efe5,#1c140c);
+  --line:light-dark(#e8dccb,#3a2a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.logo{font-family:"Libre Baskerville",Georgia,serif;letter-spacing:.18em;font-weight:400}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:24px}
+.kicker{font-style:italic;font-family:"Libre Baskerville",Georgia,serif;color:var(--honey);font-size:18px;margin:0 0 10px}
+p{margin:0 0 14px;max-width:62ch}
+.lead{color:var(--mute);font-size:17px;margin-top:14px}
+
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--deep-ink);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,18px)}
+.nav .logo{font-size:20px;text-decoration:none;margin-right:auto}
+.nav a.l{text-decoration:none;font-size:15px;opacity:.85;padding:10px 2px}
+.nav a.l:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--gold);color:#24160a;font-weight:600;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn:focus-visible,.nav a:focus-visible,.lab:focus-visible,.chip:focus-visible,.x:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.dark{background:var(--deep);color:var(--deep-ink)}
+
+.hero{background:var(--deep);color:var(--deep-ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,60px);margin:6px 0 18px}
+.hero .kicker{color:var(--gold)}
+.hero p{color:#e2d6c4;font-size:18px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.hero .count{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;color:#e2d6c4;font-size:15px}
+.hero .count b{display:block;font-family:"Libre Baskerville",serif;font-weight:400;font-size:30px;color:var(--gold)}
+.art svg{overflow:visible;width:100%;max-width:540px;margin:0 auto;display:block;aspect-ratio:56/52}
+.flame{transform-origin:280px 205px;animation:flick 2.3s ease-in-out infinite}
+.flame .core{animation:core 1.7s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}18%{transform:scale(.99,1.025) rotate(-.8deg)}37%{transform:scale(1.01,.985) rotate(.5deg)}55%{transform:scale(.995,1.03) rotate(-.4deg)}74%{transform:scale(1.005,.99) rotate(.9deg)}88%{transform:scale(.99,1.015) rotate(-.3deg)}}
+@keyframes core{0%,100%{opacity:.85}30%{opacity:.7}60%{opacity:.9}80%{opacity:.75}}
+.halo{transform-origin:280px 170px;animation:halo 3.1s ease-in-out infinite}
+.halo2{transform-origin:280px 170px;animation:halo 4.3s ease-in-out infinite reverse}
+@keyframes halo{0%,100%{opacity:1;transform:scale(1)}22%{opacity:.86;transform:scale(.985)}41%{opacity:.97;transform:scale(1.02)}63%{opacity:.82;transform:scale(.99)}81%{opacity:.94;transform:scale(1.012)}}
+@media (prefers-reduced-motion:reduce){.flame,.flame .core,.halo,.halo2{animation:none}html{scroll-behavior:auto}}
+
+/* os vidros */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:34px}
+.prod{background:var(--soft);border-radius:22px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center}
+.prod svg{width:100%;max-width:190px;display:block;margin:0 auto}
+.prod h3{margin-bottom:6px}
+.prod .price{font-family:"Libre Baskerville",serif;font-size:26px;color:var(--honey)!important;margin:0 0 10px!important;white-space:nowrap}
+.prod p{color:var(--mute);font-size:15px}
+.specs{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line)}
+.specs li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.specs span{color:var(--mute)}
+.specs b{font-weight:600;white-space:nowrap;text-align:right}
+.wicks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:28px}
+.wicks div{border-left:2px solid var(--honey);padding:4px 0 4px 18px}
+.wicks h3{font-size:19px;margin-bottom:6px}
+.wicks p{color:var(--mute);margin:0}
+
+/* fragrâncias */
+.head{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Work Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--deep-ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:clamp(16px,2.4vw,26px);margin-top:26px}
+.lab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;aspect-ratio:55/30;background:#fff;color:#1d140b;border-radius:6px;padding:10px 14px;
+  border:1px solid #e3d6c3;box-shadow:0 14px 26px -18px rgba(60,35,10,.55),inset 0 0 0 5px #fff,inset 0 0 0 6px #e7dccb;transition:transform .25s ease,box-shadow .25s ease}
+.lab:hover{transform:translateY(-3px);box-shadow:0 20px 30px -18px rgba(60,35,10,.6),inset 0 0 0 5px #fff,inset 0 0 0 6px #d9a85a}
+.lab .logo{font-size:12px;letter-spacing:.3em}
+.lab strong{font-family:"Libre Baskerville",serif;font-weight:400;font-style:italic;font-size:clamp(17px,1.9vw,20px);line-height:1.2;margin:6px 0 4px;text-wrap:balance}
+.lab small{font-size:11px;letter-spacing:.08em;color:#6b5c4d}
+.meta{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:14px;color:var(--mute)}
+.meta .hi{color:var(--honey);font-weight:600}
+
+/* ficha */
+.sheet{position:fixed;inset:0;z-index:20;display:none;place-items:end center;background:rgba(18,12,6,.55)}
+.sheet.open{display:grid}
+.card{background:var(--bg);color:var(--ink);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:28px clamp(20px,5vw,40px) 34px;position:relative}
+@media(min-width:700px){.sheet{place-items:center}.card{border-radius:22px}}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.card h3{font-size:clamp(26px,4vw,34px);margin:4px 0 10px;padding-right:48px}
+.card .fam{color:var(--honey);font-style:italic;font-family:"Libre Baskerville",serif}
+.pyr{list-style:none;padding:0;margin:20px 0 22px;border-top:1px solid var(--line)}
+.pyr li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pyr b{font-weight:600}
+.pyr em{display:block;font-style:normal;color:var(--mute);font-size:13px}
+.soon{background:var(--soft);border-radius:14px;padding:16px 18px;color:var(--mute);margin:18px 0 22px}
+.avail{font-size:14px;color:var(--mute);margin:0 0 18px}
+
+.soft{background:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;border:1.5px solid var(--honey);color:var(--honey);display:grid;place-items:center;font-family:"Libre Baskerville",serif}
+.steps b{display:block}
+.steps span{color:var(--mute)}
+
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:30px}
+.perks svg{width:44px;height:44px;color:var(--honey);margin-bottom:10px}
+.perks h3{font-size:20px;margin-bottom:8px}
+.perks p{color:var(--mute)}
+
+.order{background:var(--deep);color:var(--deep-ink);text-align:center}
+.order h2{margin-bottom:14px}
+.order p{margin:0 auto 26px;color:#e2d6c4}
+.handle{font-family:"Libre Baskerville",serif;font-style:italic;font-size:clamp(22px,3vw,30px);display:block;margin:0 0 22px;color:var(--gold)}
+footer{padding:26px max(5vw,18px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between}
+
+@media(max-width:960px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.perks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .hero .wrap,.split{grid-template-columns:minmax(0,1fr)}
+  .hero .art{order:-1}
+  .art svg{max-width:360px}
+  .nav a.l{display:none}
+}
+@media(max-width:600px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lab{padding:8px}.lab strong{font-size:15px}.lab .logo{font-size:10px}.lab small{font-size:9px}.meta{font-size:12px;flex-direction:column;gap:0}
+  .prod{grid-template-columns:minmax(0,1fr)}.prod svg{max-width:150px}
+  .wicks{grid-template-columns:minmax(0,1fr)}
+  .pyr li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a href="#inicio" class="logo">ÂMBAR</a>
+    <a class="l" href="#velas">As velas</a>
+    <a class="l" href="#fragrancias">Fragrâncias</a>
+    <a class="l" href="#cuidados">Cuidados</a>
+    <a class="l" href="#empresas">Empresas</a>
+    <a class="btn" href="https://www.instagram.com/importadoambar/" target="_blank" rel="noopener">Encomendar</a>
+  </nav>
+</header>
+
+<section class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="kicker">velas aromáticas artesanais</p>
+      <h1>Vidro, madeira e um perfume que fica na casa.</h1>
+      <p>Velas feitas à mão em Joinville, em copo de vidro com tampa de pinus. Escolha o tamanho, o pavio e a fragrância e acenda um pequeno ritual.</p>
+      <div class="ctas">
+        <a class="btn" href="#fragrancias">Conhecer as fragrâncias</a>
+        <a class="btn ghost" href="#velas">Ver os vidros</a>
+      </div>
+      <div class="count"><span><b id="nTotal">25</b>fragrâncias</span><span><b>2</b>tamanhos de vidro</span><span><b>2</b>tipos de pavio</span></div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 560 520" role="img" aria-label="Vela Âmbar acesa em copo de vidro, com a tampa de madeira ao lado">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd58a" stop-opacity=".6"/><stop offset=".25" stop-color="#ffc066" stop-opacity=".32"/><stop offset=".55" stop-color="#f0a83a" stop-opacity=".14"/><stop offset="1" stop-color="#f0a83a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glow2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".22"/><stop offset=".5" stop-color="#f0a83a" stop-opacity=".08"/><stop offset="1" stop-color="#f0a83a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".18" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".32"/></linearGradient>
+          <linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d9bd"/><stop offset=".45" stop-color="#fbf3e4"/><stop offset="1" stop-color="#dcc8a6"/></linearGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd2a4"/><stop offset=".5" stop-color="#d7b27a"/><stop offset="1" stop-color="#b88a50"/></linearGradient>
+          <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".55" stop-color="#f6b94a"/><stop offset="1" stop-color="#d9731c"/></linearGradient>
+        </defs>
+        <circle class="halo2" cx="280" cy="170" r="400" fill="url(#glow2)"/>
+        <circle class="halo" cx="280" cy="170" r="290" fill="url(#glow)"/>
+        <ellipse cx="300" cy="468" rx="230" ry="24" fill="#000" opacity=".3"/>
+        <!-- tampa de pinus encostada -->
+        <g transform="translate(455 340) rotate(-12)">
+          <rect x="-24" y="-120" width="48" height="240" rx="24" fill="#a77a42"/>
+          <rect x="-34" y="-120" width="48" height="240" rx="24" fill="url(#wood)"/>
+          <path d="M-22 -80 q8 80 0 160 M-12 -100 q10 100 0 200 M-2 -85 q6 85 0 170" stroke="#b88a50" stroke-width="2" fill="none" opacity=".6"/>
+        </g>
+        <!-- cera -->
+        <path d="M168 236 L180 438 Q182 456 200 456 L360 456 Q378 456 380 438 L392 236 Z" fill="url(#wax)"/>
+        <ellipse cx="280" cy="236" rx="112" ry="18" fill="#fff8ea"/>
+        <!-- vidro -->
+        <path d="M158 168 L172 440 Q174 466 200 466 L360 466 Q386 466 388 440 L402 168 Z" fill="url(#glass)" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+        <path d="M176 440 Q178 462 200 462 L360 462 Q382 462 384 440" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="10"/>
+        <ellipse cx="280" cy="168" rx="122" ry="20" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>
+        <path d="M172 190 L184 420" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+        <!-- pavio e chama -->
+        <rect x="277" y="200" width="6" height="36" rx="2" fill="#2b2118"/>
+        <g class="flame">
+          <path d="M280 110 C258 152 256 180 268 202 C274 213 286 213 292 202 C304 180 302 152 280 110z" fill="url(#fl)"/>
+          <path class="core" d="M280 160 C272 178 272 192 276 199 C278 203 282 203 284 199 C288 192 288 178 280 160z" fill="#fff" opacity=".85"/>
+        </g>
+        <!-- etiqueta 5,5 x 3 -->
+        <g transform="translate(280 352)">
+          <rect x="-77" y="-42" width="154" height="84" rx="4" fill="#fff"/>
+          <rect x="-71" y="-36" width="142" height="72" rx="2" fill="none" stroke="#d8c7ad"/>
+          <text y="-10" text-anchor="middle" font-family="Libre Baskerville, Georgia, serif" font-size="17" letter-spacing="5" fill="#1d140b">ÂMBAR</text>
+          <text y="10" text-anchor="middle" font-family="Libre Baskerville, Georgia, serif" font-style="italic" font-size="12" fill="#1d140b">Âmbar Signature</text>
+          <text y="27" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="8" letter-spacing="1" fill="#6b5c4d">VELA ARTESANAL · 160 G</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="velas">
+  <div class="wrap">
+    <p class="kicker">as velas</p>
+    <h2>Dois vidros, a mesma vela feita à mão</h2>
+    <p class="lead">As duas têm vidro transparente, tampa de pinus e a etiqueta Âmbar com o nome da fragrância. Depois que a vela acaba, o vidro lavado vira porta-joias, porta-lápis, porta-algodão ou vasinho de suculenta.</p>
+    <div class="duo">
+      <article class="prod">
+        <svg viewBox="0 0 200 220" aria-hidden="true" id="jarW"></svg>
+        <div>
+          <h3>Copo Whisky · 160 g</h3>
+          <p class="price">R$ 50,00</p>
+          <p>O tamanho para ficar na sala, no quarto ou no lavabo, e para presentear.</p>
+          <ul class="specs">
+            <li><span>Peso da vela</span><b>160 g</b></li>
+            <li><span>Capacidade do copo</span><b>265 ml</b></li>
+            <li><span>Diâmetro</span><b>8 cm</b></li>
+            <li><span>Tampa</span><b>Madeira pinus</b></li>
+          </ul>
+        </div>
+      </article>
+      <article class="prod">
+        <svg viewBox="0 0 200 220" aria-hidden="true" id="jarP"></svg>
+        <div>
+          <h3>Recipiente de vidro · 95 g</h3>
+          <p class="price">R$ 35,00</p>
+          <p>Menor, para a mesa de cabeceira, o escritório ou uma lembrancinha.</p>
+          <ul class="specs">
+            <li><span>Peso da vela</span><b>95 g</b></li>
+            <li><span>Capacidade do recipiente</span><b>150 ml</b></li>
+            <li><span>Diâmetro</span><b>7 cm</b></li>
+            <li><span>Tampa</span><b>Madeira pinus</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="wicks">
+      <div><h3>Pavio de algodão</h3><p>Chama calma e estável. O clássico, para todos os dias. Mesmo preço nos dois pavios.</p></div>
+      <div><h3>Pavio de madeira</h3><p>Crepita baixinho, como uma lareira. Um detalhe a mais para dias frios e para mais aconchego.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="fragrancias">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker">as fragrâncias</p>
+        <h2>Escolha o seu perfume</h2>
+      </div>
+      <p class="lead" style="margin:0">Toque em uma etiqueta para ver as notas de saída, coração e fundo.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por família olfativa"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+    <button class="x" id="close" aria-label="Fechar">×</button>
+    <span class="fam" id="sFam"></span>
+    <h3 id="sTitle"></h3>
+    <p id="sDesc" style="color:var(--mute)"></p>
+    <div id="sBody"></div>
+    <p class="avail">Disponível no Copo Whisky (R$ 50,00) e no Recipiente de vidro (R$ 35,00), com pavio de algodão ou de madeira.</p>
+    <a class="btn dark" href="https://www.instagram.com/importadoambar/" target="_blank" rel="noopener">Quero esta fragrância</a>
+  </div>
+</div>
+
+<section class="band" id="cuidados">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">antes de acender</p>
+      <h2>Para a sua vela durar e queimar bonito</h2>
+      <p class="lead">Os mesmos cuidados que acompanham cada vela.</p>
+    </div>
+    <ol class="steps">
+      <li><div><b>Na primeira vez, deixe derreter a superfície toda</b><span>Espere a cera derreter de borda a borda antes de apagar. Assim ela não afunda no meio e rende até o fim.</span></div></li>
+      <li><div><b>Apare o pavio antes de cada uso</b><span>Deixe o algodão com 0,5 cm. No pavio de madeira, tire só a parte queimada. A chama fica baixa e não solta fuligem.</span></div></li>
+      <li><div><b>No máximo 4 horas acesa</b><span>Depois disso, apague, tampe e deixe esfriar antes de acender de novo.</span></div></li>
+      <li><div><b>Use sobre base firme e resistente ao calor</b><span>O vidro esquenta durante o uso. Não coloque a tampa de madeira sobre a vela acesa.</span></div></li>
+      <li><div><b>Nunca deixe acesa sem supervisão</b><span>Longe de crianças, animais, cortinas e materiais inflamáveis.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band soft" id="empresas">
+  <div class="wrap">
+    <p class="kicker">clínicas e empresas</p>
+    <h2>Aroma para o seu espaço e presentes para os seus clientes</h2>
+    <p class="lead">Para clínicas, consultórios e empresas que querem um ambiente mais acolhedor ou um presente que fica na lembrança de pacientes, clientes e equipe.</p>
+    <div class="perks">
+      <div>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="18" width="32" height="22" rx="2"/><path d="M6 12h36v6H6zM24 12v28"/><path d="M24 12c-3-6-10-6-10-1 0 3 6 1 10 1zM24 12c3-6 10-6 10-1 0 3-6 1-10 1z"/></svg>
+        <h3>Pedidos em quantidade</h3>
+        <p>Quanto maior o pedido, menor o valor por unidade. Peça a tabela pelo Instagram.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 10h20l-2 30H16z"/><path d="M12 10h24"/><path d="M18 22h12"/></svg>
+        <h3>Aroma do ambiente</h3>
+        <p>Uma fragrância fixa para a recepção ou a sala de espera, sempre igual.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="14" width="32" height="20" rx="2"/><path d="M14 22h20M14 28h12"/></svg>
+        <h3>Personalização</h3>
+        <p>Escolha as fragrâncias, o tamanho do vidro e combine os detalhes da etiqueta para a sua marca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sobre">
+  <div class="wrap">
+    <p class="kicker">sobre a Âmbar</p>
+    <h2>Pequenos rituais para deixar a casa mais aconchegante</h2>
+    <p class="lead">A Âmbar nasceu em Joinville, Santa Catarina, como loja de importados e agora também cria as próprias velas aromáticas. Cada vela é produzida à mão pela Julia, em pequenos lotes, com atenção a cada detalhe, da cera à etiqueta.</p>
+  </div>
+</section>
+
+<section class="band order" id="encomendar">
+  <div class="wrap">
+    <h2>Encomende a sua</h2>
+    <p>Copo Whisky R$ 50,00 · Recipiente de vidro R$ 35,00. Os pedidos são feitos pelo Instagram: mande uma mensagem com o vidro, o pavio e a fragrância que você quer.</p>
+    <span class="handle">@importadoambar</span>
+    <a class="btn" href="https://www.instagram.com/importadoambar/" target="_blank" rel="noopener">Chamar no Instagram</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><span class="logo" style="color:var(--ink)">ÂMBAR</span> · Velas aromáticas artesanais · Joinville/SC</span>
+    <a href="https://www.instagram.com/importadoambar/" target="_blank" rel="noopener">instagram.com/importadoambar</a>
+  </div>
+</footer>
+
+<script>
+{
+const FAM={g:'Gourmand & festivo',f:'Floral',c:'Fresco & cítrico',a:'Amadeirado & âmbar'};
+// n: nome · f: família · d: descrição · t/m/b: notas de saída, coração e fundo (vazio = notas em breve)
+const E=[
+ {n:'Âmbar Signature',f:'a',hi:'Assinatura da casa'},
+ {n:'Merry Cookie',f:'g',hi:'Favorita da casa'},
+ {n:'Toast de Minuit',f:'g',d:'Champagne e tangerina com açúcar e baunilha, para o brinde da virada.',t:'Tangerina e champagne',m:'Hibisco, nectarina e groselha preta',b:'Musk, açúcar e baunilha'},
+ {n:'Bulles Brut',f:'g'},
+ {n:'Vanille Mystique',f:'g',d:'Baunilha envolvida por frutas vermelhas, merengue e um fundo de patchouli.',t:'Frutas vermelhas, mandarina e petitgrain',m:'Lírio, jasmim, ylang ylang e baunilha',b:'Merengue, almíscar, cedro, pimenta rosa e patchouli'},
+ {n:'Flan Vanille',f:'g'},
+ {n:'Framboise Vanillée',f:'g'},
+ {n:'Noix Caramélisée',f:'g'},
+ {n:'Amande Velours',f:'g'},
+ {n:'Sucre Glacé',f:'g'},
+ {n:'Pivoine & Abricot',f:'f',d:'Peônia rosada e damasco maduro sobre um fundo cremoso de sândalo.',t:'Damasco, mandarina, bergamota, pomelo e rosa',m:'Íris, lichia, peônia rosa e flor de maçã',b:'Musk, sândalo, baunilha e patchouli'},
+ {n:'Reine de la Nuit',f:'f',d:'A flor que só abre à noite, com jasmim sobre baunilha e fava tonka.',t:'Pera, bergamota e mandarina',m:'Dama-da-noite, jasmim e gerânio',b:'Baunilha, sândalo, patchouli, fava tonka e musk'},
+ {n:'Porcelaine Anglaise',f:'f',d:'Pera e cassis com flores brancas e um musk delicado, como uma xícara de chá fina.',t:'Pera, maçã, cassis e bergamota',m:'Tuberosa, jasmim e flor de laranjeira',b:'Musk branco, cedro e baunilha'},
+ {n:"L'Heure Dorée",f:'f',d:'Frutas frescas e flores leves, com a doçura do fim de tarde.',t:'Pera, maçã, cassis e abacaxi',m:'Rosa, frésia e framboesa',b:'Musk, açúcar e sândalo'},
+ {n:'Mimosa & Cardamome',f:'f',d:'Mimosa dourada e cardamomo sobre madeiras macias.',t:'Cardamomo',m:'Íris, jasmim, lírio do vale e mimosa',b:'Musk, sândalo, âmbar cinza e fava tonka'},
+ {n:'Jardin de Violettes',f:'f'},
+ {n:'Pétales & Daim',f:'f',d:'Peônia e rosa sobre camurça macia, cedro e vetiver.',t:'Bergamota e flor de maçã',m:'Rosa, cravo, peônia e jasmim',b:'Musk, cedro, vetiver e camurça'},
+ {n:'Thé de Cinq Heures',f:'f',d:'O chá da tarde: frutas vermelhas, flores delicadas e um fundo de caramelo.',t:'Morango e maçã',m:'Rosa, jasmim e violeta',b:'Sândalo, âmbar, caramelo e musk'},
+ {n:'Thé Blanc & Sauge',f:'c',d:'Chá branco e sálvia: limpo, sereno e acolhedor.',t:'Sálvia, bergamota, folhas verdes e cardamomo',m:'Frésia, jasmim, chá branco e noz-moscada',b:'Musk, âmbar e madeira aveludada'},
+ {n:'Bergamote Épicée',f:'c',d:'Bergamota e limão aquecidos por canela e cravo.',t:'Limão, canela e bergamota',m:'Cravo, jasmim e gerânio',b:'Musk'},
+ {n:'Pamplemousse Rosé',f:'c'},
+ {n:'Beach Waves',f:'c'},
+ {n:'Santal Crème',f:'a',d:'Sândalo cremoso com cardamomo, pimenta preta e um toque de violeta.',t:'Cardamomo e pimenta preta',m:'Íris, violeta e jasmim',b:'Musk, cedro, vetiver, sândalo e patchouli'},
+ {n:'Vétiver Doré',f:'a',d:'Vetiver terroso adoçado por baunilha dourada e madeira de cashmere.',t:'Limão, pomelo e cardamomo',m:'Chá e madeira de cashmere',b:'Musk, vetiver e baunilha'},
+ {n:"Désert d'Hiver"},
+ {n:'Séduction Noire'},
+ {n:'Amour Fou'}
+];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// desenho dos vidros: w = largura, h = altura do copo
+function jar(w,h){
+  const x0=100-w/2,x1=100+w/2,top=200-h,wax=top+h*.22,lid=top-16;
+  return `<ellipse cx="100" cy="206" rx="${w/2+14}" ry="8" fill="#000" opacity=".18"/>
+  <rect x="${x0-3}" y="${lid}" width="${w+6}" height="16" rx="4" fill="#d7b27a"/><rect x="${x0-3}" y="${lid}" width="${w+6}" height="5" rx="2" fill="#ecd2a4"/>
+  <path d="M${x0+4} ${wax} L${x0+7} 192 Q${x0+8} 197 ${x0+14} 197 L${x1-14} 197 Q${x1-8} 197 ${x1-7} 192 L${x1-4} ${wax}Z" fill="#f3e7d2"/>
+  <path d="M${x0} ${top} L${x0+4} 194 Q${x0+5} 200 ${x0+14} 200 L${x1-14} 200 Q${x1-5} 200 ${x1-4} 194 L${x1} ${top}Z" fill="#fff" fill-opacity=".12" stroke="#b9a58a" stroke-width="1.5"/>
+  <path d="M${x0+8} ${top+10} L${x0+11} 186" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  <rect x="${100-w*.3}" y="${wax+(200-wax)*.32}" width="${w*.6}" height="${w*.6*30/55}" rx="2" fill="#fff" stroke="#d8c7ad"/>
+  <text x="100" y="${wax+(200-wax)*.32+w*.6*30/55*.58}" text-anchor="middle" font-family="Libre Baskerville, serif" font-size="${w*.075}" letter-spacing="2" fill="#1d140b">ÂMBAR</text>`;
+}
+document.getElementById('jarW').innerHTML=jar(124,150);
+document.getElementById('jarP').innerHTML=jar(112,104);
+
+const grid=document.getElementById('grid'),chips=document.getElementById('chips');
+document.getElementById('nTotal').textContent=E.length;
+let cur='all';
+const cats=[['all','Todas']].concat(Object.entries(FAM));
+function drawChips(){chips.innerHTML=cats.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join('')}
+function drawGrid(){
+  grid.innerHTML=E.map((e,i)=>({e,i})).filter(({e})=>cur==='all'||e.f===cur).map(({e,i})=>
+    `<div><button class="lab" data-i="${i}" aria-label="Ver notas de ${esc(e.n)}"><span class="logo">ÂMBAR</span><strong>${esc(e.n)}</strong><small>VELA ARTESANAL</small></button>
+     <div class="meta"><span>${esc(FAM[e.f]||'Coleção Âmbar')}</span>${e.hi?`<span class="hi">${esc(e.hi)}</span>`:''}</div></div>`).join('');
+}
+chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;cur=b.dataset.k;drawChips();drawGrid()});
+const sheet=document.getElementById('sheet');let last=null;
+function open(i){
+  const e=E[i];last=document.activeElement;
+  document.getElementById('sFam').textContent=FAM[e.f]||'Coleção Âmbar';
+  document.getElementById('sTitle').textContent=e.n;
+  document.getElementById('sDesc').textContent=e.d||'';
+  document.getElementById('sBody').innerHTML=e.t?
+    `<ul class="pyr"><li><b>Saída<em>o primeiro perfume</em></b><span>${esc(e.t)}</span></li><li><b>Coração<em>o perfume que fica</em></b><span>${esc(e.m)}</span></li><li><b>Fundo<em>o que permanece no ar</em></b><span>${esc(e.b)}</span></li></ul>`:
+    `<p class="soon">As notas desta fragrância chegam em breve. Quer saber mais agora? Pergunte no Instagram.</p>`;
+  sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');document.getElementById('close').focus();
+}
+function close(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');if(last)last.focus()}
+grid.addEventListener('click',ev=>{const b=ev.target.closest('.lab');if(b)open(+b.dataset.i)});
+document.getElementById('close').addEventListener('click',close);
+sheet.addEventListener('click',ev=>{if(ev.target===sheet)close()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&sheet.classList.contains('open'))close()});
+drawChips();drawGrid();
+}
+</script>
+</body>
+</html>
